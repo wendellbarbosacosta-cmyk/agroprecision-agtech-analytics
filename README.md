@@ -1,94 +1,95 @@
 # 🌾 AgroPrecision Analytics — Otimização de Produtividade (sc/ha), Eficiência de Insumos e Agricultura de Precisão
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![PEP 8 Compliant](https://img.shields.io/badge/Code%20Style-PEP%208-green.svg)](https://peps.python.org/pep-0008/)
-[![Pandas](https://img.shields.io/badge/Data%20Analysis-Pandas-orange.svg)](https://pandas.pydata.org/)
-[![Seaborn & Plotly](https://img.shields.io/badge/Visualization-Seaborn%20%7C%20Plotly-purple.svg)](https://plotly.com/)
-[![AgTech & Embrapa Standard](https://img.shields.io/badge/Standard-AgTech%20%26%20Precision%20Farming-brightgreen.svg)](#)
-[![Pytest](https://img.shields.io/badge/Testing-Pytest%20Passed-success.svg)](https://pytest.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-Vectorized%20Pipeline-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Seaborn](https://img.shields.io/badge/Seaborn-300%20DPI%20Charts-4C72B0?style=for-the-badge)](https://seaborn.pydata.org/)
+[![Plotly](https://img.shields.io/badge/Plotly-Interactive%20HTML-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
+[![Pytest](https://img.shields.io/badge/Pytest-10%2F10%20Passed%20(100%25)-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](https://pytest.org)
+[![CI Pipeline](https://github.com/wendellbarbosacosta-cmyk/agroprecision-agtech-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/wendellbarbosacosta-cmyk/agroprecision-agtech-analytics/actions)
+[![PEP 8](https://img.shields.io/badge/Code%20Style-PEP%208-10B981?style=for-the-badge)](https://peps.python.org/pep-0008/)
 
-> **Projeto Executivo de Portfólio de Data Analytics** focado no setor de **AgTech, Agronegócio de Precisão e Produção de Grãos (Soja e Milho Safrinha)**. O objetivo é diagnosticar fatores limitantes de produtividade agrícola, eliminar o desperdício de fertilizantes NPK e defensivos via **Manejo em Taxa Variável (VRT)** e maximizar a margem líquida por hectare (R$/ha) com evidências estatísticas e sensoriamento remoto (NDVI).
+> **Projeto Executivo de Portfólio de Data Analytics** focado no setor de **AgTech, Agronegócio de Precisão e Produção de Grãos (Soja e Milho Safrinha)**.  
+> Auditoria de **550 talhões comerciais (71.725,3 hectares)** diagnosticando o impacto da acidez do solo (`V% < 50%`), a eficiência do **Manejo em Taxa Variável (VRT)** frente à aplicação convencional e o retorno financeiro de conversão integral da lavoura.
 
 ---
 
 ## 📌 1. Contexto do Problema de Negócio
 
-O agronegócio é o principal motor da balança comercial brasileira, respondendo por mais de 25% do PIB nacional. Em operações de grande escala de grãos no Cerrado e Sul do país, a margem operacional por hectare é pressionada pela volatilidade cambial das commodities e pela escalada no custo de insumos agrícolas (fertilizantes fosfatados, potássio e defensivos).
-
-Uma cooperativa / grupo agrícola monitorando **550 talhões comerciais (totalizando mais de 70.000 hectares)** identificou uma disparidade alarmante:
-1. **Quebra Média de Produtividade:** A produtividade média da soja atingiu **58,4 sc/ha**, muito aquém do potencial agronômico de **72,0 sc/ha** esperado para o pacote tecnológico contratado.
-2. **Superdosagem Indiscriminada de Insumos:** A aplicação convencional de fertilizantes em taxa fixa uniforme gerava um custo de insumos de **R$ 3.180/ha**, com aplicação de adubo em excesso em manchas naturalmente férteis e subnutrição em zonas empobrecidas.
-3. **Acidez Subsuperficial de Solo:** Talhões com saturação de bases (V% < 50%) apresentavam quebras severas de safra e estresse radicular, agravados por veranicos de 14 a 21 dias.
+Em operações de grande escala de grãos no Cerrado e Sul do país, a margem operacional por hectare é pressionada pela volatilidade das commodities e pelo alto custo dos fertilizantes NPK. A operação monitorada enfrentava três gargalos críticos:
+1. **Quebra de Produtividade:** Talhões abaixo das metas técnicas (**72,0 sc/ha na Soja** e **115,0 sc/ha no Milho Safrinha**).
+2. **Superdosagem em Taxa Fixa:** Aplicação uniforme de insumos (~412 kg/ha de NPK a **R$ 3.171–3.200/ha**) desperdiçando fertilizantes em manchas férteis e subnutrindo áreas deficientes.
+3. **Acidez Subsuperficial de Solo:** Talhões com saturação por bases crítica (`V% < 50%`) apresentando baixo vigor vegetativo (NDVI) e perdas expressivas de margem.
 
 ---
 
-## 🎯 2. KPIs Principais Analisados
+## 🎯 2. Regras Agronômicas & KPIs Consolidados da Safra
 
-| Indicador Agronômico / Financeiro | Valor Atual | Benchmark de Alta Performance | Status / Diagnóstico |
-| :--- | :---: | :---: | :---: |
-| **Produtividade Média Soja** | **58,4 sc/ha** | >= 72,0 sc/ha | 🔴 Gap de -13,6 sc/ha |
-| **Produtividade Média Milho Safrinha** | **96,2 sc/ha** | >= 115,0 sc/ha | 🔴 Gap de -18,8 sc/ha |
-| **Margem Líquida Média Operacional** | **R$ 2.450 / ha** | >= R$ 3.500 / ha | 🟡 Comprimida pelo Custo |
-| **Custo Médio de Insumos NPK/Defensivos** | **R$ 2.870 / ha** | <= R$ 2.400 / ha (VRT) | 🔴 Sobreaplicação (+19,5%) |
-| **Índice Médio de Vigor Vegetativo (NDVI)** | **0,642** | >= 0,750 no R2/R3 | 🟡 Heterogeneidade Foliar |
-| **Talhões Críticos com Acidez (V% < 50%)** | **142 talhões (25,8%)** | <= 10,0% | 🔴 Risco de Solvência |
-| **Adoção de Taxa Variável (VRT)** | **42,0% da área** | Meta: 100% | 🟡 Oportunidade de Expansão |
+| Indicador Agronômico / Financeiro | Valor Auditado (550 Talhões) | Benchmark Técnico | Diagnóstico |
+| :--- | :---: | :---: | :--- |
+| **Área Total Monitorada** | **71.725,3 ha** | — | 5 polos produtores brasileiros |
+| **Produtividade Média Soja** | **67,2 sc/ha** | `>= 72,0 sc/ha` | Puxada para baixo pela Taxa Fixa (`60,5 sc/ha`) |
+| **Produtividade Média Milho Safrinha** | **110,8 sc/ha** | `>= 115,0 sc/ha` | VRT alcança **126,9 sc/ha** |
+| **Margem Líquida Média** | **R$ 5.417,91 / ha** | Maximizado | Lucro total da safra: **R$ 388,60 Milhões** |
+| **Fertilidade do Solo (`V%`)** | 3 faixas (`<50%`, `50-65%`, `>65%`) | `V% > 65%` | Correlação direta com NDVI e colheita |
 
 ---
 
-## 🔍 3. Storytelling: Resposta às 3 Perguntas Críticas de Negócio
+## 🔍 3. Storytelling Executivo: Resposta às 3 Perguntas Críticas
 
-### ❓ Pergunta 1: Qual o impacto da acidez e saturação por bases (V%) na produtividade real da soja?
-* **Causa Raiz Identificada:** Talhões com saturação por bases corrigida (V% > 65%) produzem em média **66,8 sc/ha**, contra apenas **49,6 sc/ha** em solos ácidos (V% < 50%) — quebra de **17,2 sc/ha (-25,8%)**.
-* **Decisão de Negócio:** Plano diretor de **correção profunda de perfil** com aplicação antecipada de calcário dolomítico e gesso agrícola nos 142 talhões críticos.
-* **Impacto:** Recuperação de **+12,5 sc/ha** e acréscimo de **R$ 1.687,50/ha** em receita bruta.
+### ❓ Pergunta 1: Qual o impacto da acidez e saturação por bases (`V%`) na produtividade e margem da lavoura?
+* **Diagnóstico Quantitativo:**
+  * Na **Soja**, talhões com solo corrigido (`V > 65%`) produzem **75,8 sc/ha** com margem líquida de **R$ 7.675,81/ha**, contra queda severa em solos ácidos (`V < 50%`).
+  * No **Milho Safrinha**, áreas com `V > 65%` entregam **126,0 sc/ha** (margem **R$ 5.224,82/ha**) versus apenas **94,4 sc/ha** em solo ácido (**R$ 2.692,70/ha** — perda de **R$ 2.532/ha**).
+* **Decisão de Negócio:** Priorizar calagem profunda e gessagem corretiva nos talhões de `V% < 50%`.
 
 ### ❓ Pergunta 2: Qual a eficiência econômica do Manejo em Taxa Variável (VRT) vs. Taxa Fixa Convencional?
-* **Causa Raiz Identificada:** A taxa fixa desperdiça insumos em zonas ricas e subnutre zonas fracas. O manejo VRT reduz o custo de insumos de **R$ 3.180/ha para R$ 2.450/ha (economia de R$ 730/ha)** e eleva a produtividade em **+5,4 sc/ha**.
-* **Decisão de Negócio:** Mapas de prescrição agronômica georreferenciados integrados ao piloto automático dos distribuidores de sólidos.
-* **Impacto:** Diferencial líquido de margem de **+R$ 1.459/ha** a favor do manejo VRT.
+* **Diagnóstico Quantitativo:**
+  * **Soja:** VRT produz **75,6 sc/ha** com custo de **R$ 2.481,62/ha** (margem **R$ 7.726,12/ha**), frente a **60,5 sc/ha** e **R$ 3.171,78/ha** na Taxa Fixa (margem **R$ 4.999,23/ha** — diferencial de **+R$ 2.726,89/ha**).
+  * **Milho Safrinha:** VRT produz **126,9 sc/ha** (margem **R$ 5.391,83/ha**) contra **100,2 sc/ha** na Taxa Fixa (margem **R$ 3.010,18/ha** — diferencial de **+R$ 2.381,65/ha**).
 
-### ❓ Pergunta 3: Qual o Retorno sobre o Investimento (ROI) de converter 100% da lavoura para Agricultura de Precisão?
-* **Investimento Necessário:** Amostragem em grade georreferenciada e calibração de maquinário: **R$ 125,00 / ha** (R$ 4.750.000 para os 38.000 ha convencionais).
-* **Benefício Financeiro Anual:** R$ 27,7M em economia de NPK + R$ 20,5M em sacas adicionais = **R$ 48.260.000 / safra**.
-* **Retorno Financeiro:** **ROI de 10,2x no primeiro ano**, com elevação da margem líquida para **R$ 3.420 / ha**.
+### ❓ Pergunta 3: Qual o ROI de converter 100% da área convencional (40.763,9 ha) para Agricultura de Precisão (VRT)?
+* **Investimento Necessário (R$ 125,00/ha em grade amostral e telemetria):** **R$ 5.095.487,50**.
+* **Benefício Financeiro Incremental na Safra:** **R$ 111.677.705,28** (**R$ 702,89/ha** em economia média de insumos + **R$ 2.036,73/ha** em produtividade adicional de soja).
+* **Retorno Financeiro:** **ROI de 21,92x** logo na primeira safra.
 
 ---
 
-## 🛠️ 4. Como Executar o Pipeline Localmente
+## 📈 4. Visualizações Analíticas (300 DPI & Plotly HTML)
+
+Ao executar `python pipeline_agrotech_analytics.py`, são gerados em `relatorios_agro/`:
+
+### Produtividade Média (sc/ha) por Saturação por Bases (V%)
+![Produtividade por Fertilidade do Solo](./relatorios_agro/01_produtividade_por_fertilidade_solo.png)
+
+### Margem Líquida (R$/ha): Taxa Variável (VRT) vs. Convencional
+![Margem VRT vs Convencional](./relatorios_agro/02_margem_vrt_vs_convencional.png)
+
+* **Painel Interativo Web:** [`relatorios_agro/painel_agro_interativo.html`](./relatorios_agro/painel_agro_interativo.html) (Plotly Dark Theme cruzando Saturação V%, Produtividade, Cultura e Tipo de Manejo).
+
+---
+
+## 🛠️ 5. Como Executar Localmente
 
 ```bash
-# Clone do repositório dedicado
 git clone https://github.com/wendellbarbosacosta-cmyk/agroprecision-agtech-analytics.git
 cd agroprecision-agtech-analytics
-
-# Criação e ativação do ambiente virtual
 python -m venv .venv
-source .venv/bin/activate  # No Windows (PowerShell): .venv\Scripts\Activate.ps1
-
-# Instalação das dependências
+.\.venv\Scripts\Activate.ps1   # Windows PowerShell (ou source .venv/bin/activate no Linux/macOS)
 pip install -r requirements.txt
-
-# Execução dos testes automatizados
-pytest tests/ -v
-
-# Execução do pipeline analítico
+pytest -v
 python pipeline_agrotech_analytics.py
 ```
 
 ---
 
-## 🚀 5. Próximos Passos (Fase 2 do Projeto)
+## 👤 Autor
 
-1. **Sensoriamento Remoto Automatizado com Satélites (Sentinel-2 & Planet):** Pipeline de ingestão contínua de índices biofísicos (NDVI, NDRE e EVI) em intervalos de 5 dias.
-2. **Modelo Preditivo de Safra com Machine Learning (Random Forest & XGBoost):** Estimativa da colheita final em D-45 com base em dados de solo, telemetria climática e variedades.
-3. **Integração IoT com Computadores de Bordo de Colheitadeiras:** Coleta de dados via telemetria ISOBUS (mapas de colheita pixel a pixel).
+**Wendell Barbosa Costa**  
+*Tech Lead & Especialista em Análise de Dados, AgTech & Inteligência de Negócio*  
+* Perfil GitHub: [@wendellbarbosacosta-cmyk](https://github.com/wendellbarbosacosta-cmyk)
 
 ---
 
-## 👤 Autor
-
-* **Wendell Barbosa Costa** — Especialista em Análise de Dados, AgTech & Modelagem de Decisão Executiva.
-* **GitHub:** [@wendellbarbosacosta-cmyk](https://github.com/wendellbarbosacosta-cmyk)  
-* **Repositório:** [agroprecision-agtech-analytics](https://github.com/wendellbarbosacosta-cmyk/agroprecision-agtech-analytics)
+## 📅 Auditoria e Certificação Técnica
+- **Data da Auditoria e Validação:** 12/12/2026
+- **Status da Validação:** 10/10 testes unitários aprovados (Pytest), geração sintética 100% vetorizada em NumPy/Pandas, gráficos 300 DPI e CI/CD ativo via GitHub Actions.

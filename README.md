@@ -82,12 +82,11 @@ python pipeline_agrotech_analytics.py
 
 ---
 
-## 👤 Autor
+## Autor
 
 **Wendell Barbosa Costa**  
-*Tech Lead & Especialista em Análise de Dados, AgTech & Inteligência de Negócio*  
-* Perfil GitHub: [@wendellbarbosacosta-cmyk](https://github.com/wendellbarbosacosta-cmyk)
-
+Data Analyst  
+GitHub: [@wendellbarbosacosta-cmyk](https://github.com/wendellbarbosacosta-cmyk)
 ---
 
 ## 📅 Auditoria e Certificação Técnica
